@@ -99,6 +99,31 @@ responsibilities of each layer.
 | [examples/journal.sample.md](examples/journal.sample.md) | Sanitized agent decision journal |
 | [examples/review.sample.md](examples/review.sample.md) | Sanitized end-of-day review |
 
+## Demo (fake data)
+
+`demo/` contains the actual dashboard frontend running against **built-in
+fixtures — every number is invented**. No broker, no account, no strategy
+parameters; what you see is the real UI over fake data:
+
+```bash
+cd demo && npm install && npm run dev   # then open the printed local URL
+```
+
+What it shows, and why it matters:
+
+- **Decision chain** — each agent session as a three-stage card
+  (Analyst proposal with per-item checklist → RiskGuard verdict → Executor's
+  real outcome), including a fixture day where the Analyst's claim
+  contradicts the computed value and is flagged as a hallucination event.
+- **Failure monitors** — hallucinations, intent violations, inconsistencies,
+  and RiskGuard-vs-code divergence, counted by code rather than
+  self-reported. Monitoring the agent's reliability *is* the product.
+- **Delayed market** — the exact (delayed) VWAP / opening-range world the
+  agent decided in, permanently labeled `DELAYED`.
+- **Paper desk** — positions and P&L attribution split into market drift vs
+  timing residual, plus a "go live" control that exists only to demonstrate
+  the answer: *live is permanently disabled by design*.
+
 ## Tech stack
 
 Python 3.11 (pandas, numpy, pydantic, FastAPI), React 18 + TypeScript
